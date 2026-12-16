@@ -1,0 +1,179 @@
+                                                   The Jenner System            12:57 Wednesday, December 16, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TUTORIAL_DATA     Observations          9
+                          Member Type          DATA                   Variables             5
+                          Engine               PARQUET                Indexes               0
+                          Created              12/16/2026 12:57:36    Observation Length    40
+                          Last Modified        12/16/2026 12:57:36    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    203
+Filename            /tmp/work/r_841678fe184947cca791faf90cd59e74/work/b1bbc95d-c9f8-4c64-9d1d-be720e5acf37/tutorial_data
+                    .parquet
+Release Created     1.5.143
+Host Created        LINUX
+Inode Number        3704739
+Access Permission   rw-r--r--
+File Size (bytes)   4015
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable    Type    Len    Format
+
+                                         4    DEPT        Char      8
+                                         5    DOJ         Num       8    DATE9.
+                                         1    ID          Num       8
+                                         2    NAME        Char      8
+                                         3    SALARY      Num       8
+
+
+                                                   The Jenner System            12:57 Wednesday, December 16, 2026     2
+
+                                             Obs    NAME     SALARY    DEPT
+
+                                              1     ELON      2500      IT
+                                              2     STEVE      652      HR
+                                              3     JOE         62      HR
+                                              4     HANS        52      IT
+                                              5     DANNY      100      HR
+
+
+                                                   The Jenner System            12:57 Wednesday, December 16, 2026     3
+
+                                                  The MEANS Procedure
+
+    Variable        Kurtosis            Mean              Sum           Median          Std Dev             Variance
+    ----------------------------------------------------------------------------------------------------------------
+    ID            -1.2000000       5.0000000       45.0000000        5.0000000        2.7386128            7.5000000
+    SALARY         6.1471728     607.3333333     5466.0000000      600.0000000      756.3868058       572121.0000000
+    DOJ            3.9671053    8390.8888889    75518.0000000    14894.0000000    12744.9506025    162433765.8611111
+    ----------------------------------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System            12:57 Wednesday, December 16, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  SALARY
+
+                                                        Moments
+
+                            N                           9    Sum Weights                  9
+                            Mean               607.333333    Sum Observations          5466
+                            Std Deviation      756.386806    Variance                572121
+                            Skewness           2.32872567    Kurtosis            6.14717285
+                            Uncorrected SS        7896652    Corrected SS           4576968
+                            Coeff Variation    124.542284    Std Error Mean      252.128935
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     607.3333     Std Deviation          756.38681
+                                 Median   600.0000     Variance                  572121
+                                 Mode     600.0000     Range                       2448
+                                                       Interquartile Range    550.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   2.40882    Pr > |t|    0.0426
+                                    Sign           M       4.5    Pr >= |M|   0.0039
+                                    Signed Rank    S      22.5    Pr >= |S|   0.0039
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.688097    Pr < W       0.0010
+                              Kolmogorov-Smirnov    D     0.365344    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.202142    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  1.160515    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          2500
+                                                 99%               2500
+                                                 95%               2500
+                                                 90%               2500
+                                                 75% Q3             650
+                                                 50% Median         600
+                                                 25% Q1             100
+                                                 10%                 52
+                                                 5%                  52
+                                                 1%                  52
+                                                 0% Min              52
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             52        4          600        6
+                                             62        3          600        9
+                                            100        5          650        8
+                                            250        7          652        2
+                                            600        9         2500        1
+
+
+                                                   The Jenner System            12:57 Wednesday, December 16, 2026     5
+
+                                   Obs    ID    NAME     SALARY    DEPT          DOJ
+
+                                    3      3    JOE         62      HR     21OCT2000
+                                    4      4    HANS        52      IT     11OCT2000
+                                    5      5    DANNY      100      HR     21OCT1900
+                                    7      7    AHMET      250      HR     20OCT1950
+
+
+                                                   The Jenner System            12:57 Wednesday, December 16, 2026     6
+
+                                   Obs    ID    NAME     SALARY    DEPT          DOJ
+
+                                    1      4    HANS        52      IT     11OCT2000
+                                    2      3    JOE         62      HR     21OCT2000
+                                    3      5    DANNY      100      HR     21OCT1900
+                                    4      7    AHMET      250      HR     20OCT1950
+                                    5      6    ALİ        600      IT     21OCT2000
+                                    6      9    BURAK      600      IT     16DEC1999
+                                    7      8    BURAK      650      IT     02OCT1990
+                                    8      2    STEVE      652      HR     21OCT2000
+                                    9      1    ELON      2500      IT     02APR2001
+
+
+                                                     Employee Data              12:57 Wednesday, December 16, 2026     7
+                                                     For XYZ Market
+
+                                                               new_      sum_
+                              Obs    ID    NAME     SALARY    salary    salary    invoice
+
+                               1      1    ELON      2500     2750.0    5250.0       1
+                               2      2    STEVE      652      717.2    1369.2       1
+                               3      3    JOE         62       68.2     130.2       0
+                               4      4    HANS        52       57.2     109.2       0
+                               5      5    DANNY      100      110.0     210.0       0
+                               6      6    ALİ        600      660.0    1260.0       1
+                               7      7    AHMET      250      275.0     525.0       1
+                               8      8    BURAK      650      715.0    1365.0       1
+                               9      9    BURAK      600      660.0    1260.0       1
+
+
+                                                        TABLO-1

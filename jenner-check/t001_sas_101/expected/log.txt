@@ -1,0 +1,196 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          DATA tutorial_data;
+5          INPUT ID NAME $ SALARY DEPT $ DOJ DATE9.;
+6          FORMAT DOJ DATE9.;
+7          DATALINES;
+17         ;
+18
+
+NOTE: The data set WORK.TUTORIAL_DATA has 9 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19         PROC CONTENTS DATA=tutorial_data;
+20         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22
+23         PROC PRINT DATA=tutorial_data (OBS=5);
+24         VAR NAME SALARY DEPT ;
+25         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         PROC MEANS DATA=tutorial_data KURTOSIS MEAN SUM median std var;
+28         RUN;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         PROC UNIVARIATE DATA = tutorial_data NORMAL PLOT
+31         NORMALTEST;
+32         VAR SALARY;
+33         RUN;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.13 seconds
+      
+
+34
+35         PROC PRINT DATA=tutorial_data;
+36         WHERE (SALARY < 500) OR (DEPT = "%R");
+37         RUN;
+WARNING: Apparent invocation of macro R not resolved.
+
+NOTE: There were 4 observations read from the data set WORK.TUTORIAL_DATA.
+      WHERE (SALARY<500) or (DEPT='%R');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         PROC SORT DATA=tutorial_data OUT=tutorial_salary;
+40         BY SALARY;
+41         RUN;
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: The data set WORK.TUTORIAL_SALARY has 9 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         PROC PRINT DATA= WORK.tutorial_salary;
+43         RUN;
+
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_SALARY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45
+46         PROC SORT DATA=tutorial_data OUT=tutorial_salary
+47          DUPOUT=duplicate_salary
+48          NODUPKEY;
+49          BY SALARY ;
+50         RUN ;
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TUTORIAL_SALARY has 8 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52
+53         PROC SORT DATA=tutorial_data OUT=tutorial_salary
+54          DUPOUT=duplicate_salary
+55          NODUPRECS;
+56          BY SALARY ;
+57         RUN;
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: 0 duplicate observations were deleted.
+NOTE: The data set WORK.TUTORIAL_SALARY has 9 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59
+60         DATA new_tutorial_data ;
+61         	SET WORK.tutorial_data;
+62         	new_salary = (SALARY + (SALARY *10)/100);
+63         	KEEP ID NAME new_salary SALARY;
+64         	DROP DOJ;
+65         RUN;
+
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: The data set WORK.NEW_TUTORIAL_DATA has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+66
+67
+68         DATA new_tutorial_data;
+69         	SET WORK.tutorial_data;
+70         	new_salary = (SALARY + (SALARY *10)/100);
+71         	sum_salary = SUM(SALARY + new_salary);
+72         	KEEP ID NAME new_salary SALARY sum_salary;
+73         	DROP DOJ;
+74         RUN;
+
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: The data set WORK.NEW_TUTORIAL_DATA has 9 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76
+77
+78
+79
+80         DATA new_if_tutorial_data;
+81         SET WORK.tutorial_data;
+82         	new_salary = (SALARY + (SALARY *10)/100);
+83         	sum_salary = SUM(SALARY + new_salary);
+84         	invoice =' ';
+85         IF (sum_salary <= 500) THEN invoice=0;
+86         ELSE
+87         invoice=1;
+88
+89         KEEP ID NAME new_salary SALARY sum_salary invoice;
+90         DROP DOJ;
+91         RUN;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      85:37   87:9
+
+NOTE: There were 9 observations read from the data set WORK.TUTORIAL_DATA.
+NOTE: The data set WORK.NEW_IF_TUTORIAL_DATA has 9 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92
+93         PROC PRINT DATA=new_if_tutorial_data;
+94         title1 "Employee Data";
+95         title2 "For XYZ Market";
+96         footnote "TABLO-1";
+97         RUN;
+
+NOTE: There were 9 observations read from the data set WORK.NEW_IF_TUTORIAL_DATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98         title;  /* SONRAKİ TABLOLARDA GÖRMEMEK İÇİN KAPATILMASI GEREKİR*/
+99         footnote;
+100
+101
+102

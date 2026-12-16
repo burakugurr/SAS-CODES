@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_sas_101",
+  "source_file": "SAS_101.sas",
+  "source_blob_sha": "fd8efa604d70f1ebfb55033640bf4c70d86c851c",
+  "source_commit": "bc6508c24c86913585f0ae7ec08e16eb6bb12501",
+  "notes": "Whole SAS_101.sas tutorial script; the only edit is removing a stray 'SS' after DATALINES; so the inline rows are read correctly. exit_code 1 reflects the script's own unresolved %R reference in a WHERE string."
+}
