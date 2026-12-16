@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-16T12:57:46.684911Z",
+  "_captured_run_id": "r_841678fe184947cca791faf90cd59e74",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.TUTORIAL_DATA has 9 observations and 5 variables.",
+    "NOTE: PROCEDURE UNIVARIATE used",
+    "NOTE: The data set WORK.NEW_IF_TUTORIAL_DATA has 9 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [
+      "Apparent invocation of macro R not resolved."
+    ],
+    "runtime_warnings": []
+  }
+}
